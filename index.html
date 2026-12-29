@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Atlas | 動く教材</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="./">◉　Motion Atlas</a><span>動く教材</span></header>
+<main id="home"><h1>教材一覧</h1><div id="catalog"></div></main>
+<script>
+const lessons = [
+ {subject:"生物基礎", name:"動物細胞", english:"Animal cell", path:"cell.html", cover:"cell.html?preview",
+  intro:"細胞の断面を回して、核やミトコンドリアの形と働きを調べよう。"}
+]
+for(const lesson of lessons){
+ const link=document.createElement("a")
+ link.href=lesson.path
+ link.innerHTML='<iframe tabindex="-1" aria-hidden="true" title="模型" loading="lazy" src="'+lesson.cover+'"></iframe><div><small>'+lesson.subject+'　 /　 3D</small><h2>'+lesson.name+'</h2><em>'+lesson.english+'</em><p>'+lesson.intro+'</p><b>観察を始める　→</b></div>'
+ document.querySelector("#catalog").append(link)
+}
+</script></html>

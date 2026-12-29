@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+body{margin:0;color:#183e3b;background:#f7f7f0;font:15px Arial,"Yu Gothic",sans-serif}
+a{text-decoration:none;color:inherit}
+header a{font:bold 24px Georgia;letter-spacing:-1px}
+#home{max-width:1100px;margin:7vh auto;padding:0 5vw}
+#catalog a{display:flex;align-items:center;background:#fffefa;border-radius:28px;margin-top:30px;overflow:hidden;box-shadow:0 12px 55px #23463312}
+#catalog a:hover{box-shadow:0 15px 50px #23463328}
+iframe{width:54%;height:420px;flex:none;border:0;pointer-events:none}
+#catalog div{padding:4vw}
+#catalog h2{font-size:32px;margin-top:18px}
+#catalog p{margin:20px 0 32px}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;touch-action:manipulation}
+button:hover{background:#dcebe5}
+header,nav,aside button{display:flex;align-items:center}
+header{height:70px;padding:0 4vw;border-bottom:1px solid #21393421;justify-content:space-between;background:#fffef9}
+#quiz,#next,b{background:#146258;color:white;border-radius:30px;padding:11px 21px;font-weight:bold}
+#quiz:hover,#next:hover{background:#093f37}
+#lesson{display:grid;grid-template-columns:clamp(245px,23vw,350px) 1fr;height:calc(100dvh - 70px);min-height:630px}
+aside{background:#fffef9;border-right:1px solid #21393421;padding:4vh 2.6vw;overflow:auto}
+h1{font-size:clamp(28px,2.4vw,40px);margin:6px 0}
+small{letter-spacing:2px;color:#537b73;font:bold 12px Arial}
+em{color:#70817b;font:italic 20px Georgia}
+h3{font-size:13px;margin:30px 0 12px;border-top:1px solid #dddcd3;padding-top:22px}
+aside button{gap:13px;width:100%;padding:12px;border-radius:12px;font-weight:600;margin:3px 0;text-align:left}
+i{display:inline-block;width:12px;height:12px;background:var(--color);border-radius:50%;flex:none;box-shadow:inset 0 -2px 3px #0002}
+aside button.on,.pin.on{background:#174f48;color:white}
+aside button:after{content:"›";margin-left:auto;opacity:.55}
+section{display:flex;flex-direction:column;min-width:0;background:radial-gradient(ellipse at 48% 40%,white,#f2f2e9)}
+#stage{position:relative;flex:1;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab;filter:drop-shadow(0 14px 13px #20352e26)}
+canvas:active{cursor:grabbing}
+.pin,nav{position:absolute;background:#fffffff5;box-shadow:0 4px 16px #213a3514;border:1px solid #173f3520;border-radius:30px}
+.pin{display:flex;gap:7px;align-items:center;transform:translate(-50%,-50%);white-space:nowrap;padding:8px 13px;font-size:13px;font-weight:bold}
+.pin i{width:9px;height:9px}
+nav{bottom:12px;left:50%;transform:translateX(-50%);padding:4px;white-space:nowrap;z-index:2}
+nav button{height:36px;border-radius:22px;min-width:40px;font-size:19px}
+nav button:nth-child(n+4){font-size:13px;padding:0 13px}
+nav button.active{background:#d7eae1}
+article{background:#fffef9;border:1px solid #1b4b4023;border-radius:20px;padding:22px 28px;display:flex;align-items:center;gap:28px;margin:6px 4% 3vh;box-shadow:0 6px 30px #35463708}
+article div{min-width:175px}
+h2{margin:0 0 4px;font-size:21px}
+p{line-height:1.85;margin:0;flex:1}
+article em{font-size:16px}
+#next{font-size:14px;white-space:nowrap}
+[hidden]{display:none!important}
+@media(max-width:800px){
+#catalog a{display:block}iframe{width:100%;height:300px}#catalog div{padding:24px 24px 40px}
+header{height:58px}header a{font-size:21px}#quiz{font-size:13px;padding:9px 15px}
+#lesson{height:calc(100dvh - 58px);min-height:620px;display:flex;flex-direction:column}
+aside{padding:10px 14px 6px;overflow:visible;border:0}
+aside small,h3{display:none}aside h1{display:inline;font-size:21px}aside em{font-size:16px;margin-left:8px}
+#list{display:flex;overflow:auto;gap:6px;margin-top:6px;scrollbar-width:none}
+aside button{width:auto;white-space:nowrap;background:#f1f2ec;font-size:13px;gap:6px;padding:9px 11px}
+aside button:after{display:none}section{flex:1}
+article{margin:0 10px 10px;padding:14px;flex-wrap:wrap;gap:6px;min-height:135px}
+article div{flex:1}h2{font-size:18px}p{flex-basis:100%;font-size:14px;line-height:1.6;order:3}
+.pin{padding:5px 7px;font-size:11px;gap:4px}nav{bottom:7px}
+}
+.preview :is(header,aside,nav,article,.pin){display:none}
+.preview #lesson{display:flex;min-height:0;height:100dvh}
+.preview section{flex:1}
