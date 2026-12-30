@@ -12,7 +12,8 @@ function nativeMesh(part,buffer){
 function unify(parts,meshMap,options={}){
  const bone=parts.filter(g=>g.system==="bone").flatMap(g=>g.elements),unique=[...new Set(bone)],lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];let count=0;
  for(const id of unique){const m=meshMap.get(id);if(!m)continue;for(let i=0;i<m.p.length;i+=3)for(let j=0;j<3;j++){let v=m.p[i+j];if(v<lo[j])lo[j]=v;if(v>hi[j])hi[j]=v}count++}
- if(count<10||!(hi[1]>lo[1])||!lo.every(Number.isFinite)||!hi.every(Number.isFinite))throw Error("骨格の基準座標を取得できません");
+ if(!options.reference&&(count<10||!(hi[1]>lo[1])||!lo.every(Number.isFinite)||!hi.every(Number.isFinite)))throw Error("骨格の基準座標を取得できません");
+ if(options.reference){for(let j=0;j<3;j++){lo[j]=options.reference[0][j];hi[j]=options.reference[1][j]}} 
  const center=lo.map((x,j)=>(x+hi[j])/2),scale=10/(hi[1]-lo[1]),out=[],missing=[];
  for(const g of parts){
   const meshes=g.elements.map(e=>meshMap.get(e)).filter(Boolean);if(!meshes.length){missing.push(g.id);continue}
@@ -24,13 +25,16 @@ function unify(parts,meshMap,options={}){
  }
  return {groups:out,missing,vertexCount:out.reduce((a,g)=>a+g.positions.length/3,0),triangles:out.reduce((a,g)=>a+g.triangleCount,0),source:options.source||"BodyParts3D 4.0",bodyHeight:hi[1]-lo[1]};
 }
-async function fromEmbedded(parts,progress=()=>{}){
+let manifestPromise=null;const bufferCache=new Map();
+ async function fetchPack(){if(!manifestPromise)manifestPromise=fetch("models/manifest-v17.json",{cache:"force-cache"}).then(r=>{if(!r.ok)throw Error("公開モデル一覧が取得できません");return r.json()}).catch(e=>{manifestPromise=null;throw e});return manifestPromise}
+ async function fetchChunk(c){if(!bufferCache.has(c.id)){const p=(async()=>{const res=await fetch(c.url,{cache:"force-cache"});if(!res.ok)throw Error("モデルファイル取得エラー: "+c.id);const b=await gunzip(await res.arrayBuffer());if(b.byteLength!==c.bytes)throw Error("モデルのデータサイズが一致しません: "+c.id);return b})().catch(e=>{bufferCache.delete(c.id);throw e});bufferCache.set(c.id,p)}return bufferCache.get(c.id)}
+ async function fromEmbedded(parts,progress=()=>{}){
  progress(1,"公開モデルの一覧を読み込み中");
- const r=await fetch("models/manifest.json",{cache:"force-cache"});if(!r.ok)throw Error("公開モデル一覧が取得できません");const manifest=await r.json(),pm=validatePack(manifest);
+ const manifest=await fetchPack(),pm=validatePack(manifest);
  const ids=new Set(parts.flatMap(g=>g.elements)),needed=manifest.parts.filter(p=>ids.has(p.id)),chunks=manifest.chunks.filter(c=>needed.some(p=>p.chunk===c.id)),buffers=new Map();let done=0;
- for(let i=0;i<chunks.length;i+=3)await Promise.all(chunks.slice(i,i+3).map(async c=>{const res=await fetch(c.url,{cache:"force-cache"});if(!res.ok)throw Error("モデルファイル取得エラー: "+c.id);const raw=await res.arrayBuffer();const b=await gunzip(raw);if(b.byteLength!==c.bytes)throw Error("モデルのデータサイズが一致しません: "+c.id);buffers.set(c.id,b);progress(5+(++done/chunks.length)*68,"3Dデータを展開中 "+done+" / "+chunks.length)}));
+ for(let i=0;i<chunks.length;i+=3)await Promise.all(chunks.slice(i,i+3).map(async c=>{const b=await fetchChunk(c);buffers.set(c.id,b);progress(5+(++done/chunks.length)*68,"3Dデータを展開中 "+done+" / "+chunks.length)}));
  const map=new Map();for(let i=0;i<needed.length;i++){let p=needed[i];map.set(p.id,nativeMesh(p,buffers.get(p.chunk)));if(i%70===0){progress(74+(i/needed.length)*18,"解剖学的な部位を構築中");await nextTick()}}
- progress(93,"全身の座標を揃えています");const result=unify(parts,map,{source:"BodyParts3D 4.0 · 変換済み公開データ"});progress(100,"完成");return result;
+ progress(93,"全身の座標を揃えています");const result=unify(parts,map,{source:"BodyParts3D 4.0 · 変換済み公開データ",reference:manifest.reference});progress(100,"完成");return result;
 }
 // Standard non-ZIP64 central-directory reader. The official 62MB PART-OF archive is supported.
 class ZipReader{
