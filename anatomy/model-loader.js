@@ -16,12 +16,12 @@ function unify(parts,meshMap,options={}){
  if(options.reference){for(let j=0;j<3;j++){lo[j]=options.reference[0][j];hi[j]=options.reference[1][j]}} 
  const center=lo.map((x,j)=>(x+hi[j])/2),scale=10/(hi[1]-lo[1]),out=[],missing=[];
  for(const g of parts){
-  const meshes=g.elements.map(e=>meshMap.get(e)).filter(Boolean);if(!meshes.length){missing.push(g.id);continue}
+  const ids=g.elements.filter(e=>meshMap.has(e)),meshes=ids.map(e=>meshMap.get(e));if(!meshes.length){missing.push(g.id);continue}
   let vc=0,ic=0;for(const m of meshes){vc+=m.p.length/3;ic+=m.i.length}
-  const positions=new Float32Array(vc*3),normals=meshes.every(m=>m.n)?new Float32Array(vc*3):null,indices=new Uint32Array(ic);let vo=0,io=0,min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
-  for(const m of meshes){for(let j=0;j<m.p.length;j++){let a=j%3,v=(m.p[j]-center[a])*scale;positions[vo*3+j]=v;if(v<min[a])min[a]=v;if(v>max[a])max[a]=v;if(normals)normals[vo*3+j]=m.shortNormals?m.n[j]/32767:m.n[j]}for(let j=0;j<m.i.length;j++){let n=m.i[j];if(n>=m.p.length/3)throw Error("3D面の頂点番号が不正です: "+g.id);indices[io+j]=n+vo}vo+=m.p.length/3;io+=m.i.length}
+  const positions=new Float32Array(vc*3),normals=meshes.every(m=>m.n)?new Float32Array(vc*3):null,indices=new Uint32Array(ic),segments=[];let vo=0,io=0,min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+  for(let mi=0;mi<meshes.length;mi++){const m=meshes[mi];segments.push({id:ids[mi],start:vo,count:m.p.length/3});for(let j=0;j<m.p.length;j++){let a=j%3,v=(m.p[j]-center[a])*scale;positions[vo*3+j]=v;if(v<min[a])min[a]=v;if(v>max[a])max[a]=v;if(normals)normals[vo*3+j]=m.shortNormals?m.n[j]/32767:m.n[j]}for(let j=0;j<m.i.length;j++){let n=m.i[j];if(n>=m.p.length/3)throw Error("3D面の頂点番号が不正です: "+g.id);indices[io+j]=n+vo}vo+=m.p.length/3;io+=m.i.length}
   const pivot=min.map((v,i)=>(v+max[i])/2);for(let k=0;k<positions.length;k++)positions[k]-=pivot[k%3];
-  out.push({...g,positions,normals,indices,pivot,min,max,meshCount:meshes.length,triangleCount:indices.length/3,missing:g.elements.length-meshes.length});
+  out.push({...g,positions,normals,indices,segments,pivot,min,max,meshCount:meshes.length,triangleCount:indices.length/3,missing:g.elements.length-meshes.length});
  }
  return {groups:out,missing,vertexCount:out.reduce((a,g)=>a+g.positions.length/3,0),triangles:out.reduce((a,g)=>a+g.triangleCount,0),source:options.source||"BodyParts3D 4.0",bodyHeight:hi[1]-lo[1]};
 }
