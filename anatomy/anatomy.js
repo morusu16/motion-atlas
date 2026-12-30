@@ -54,7 +54,11 @@ $("detail-region").addEventListener("change",e=>{if(detailScope)openDetails(deta
 $("detail-back").onclick=()=>setView("bone");
 $("subparts").onclick=()=>{const p=overview.find(x=>x.id===selected);if(p){const ids=new Set(p.elements);$("detailed-system").value="";openDetails(detailAll.filter(x=>ids.has(x.id)),p.ja+" / 個別部位")}};
 for(const [k,[name]] of Object.entries(systems)){let option=make("option","",name+"（"+detailAll.filter(p=>p.category===k).length+"）");option.value=k;$("detailed-system").append(option)}
-$("wide-view").onclick=()=>{let on=document.body.classList.toggle("wide-stage");$("wide-view").textContent=on?"通常画面":"大画面";$("wide-view").setAttribute("aria-pressed",String(on));requestAnimationFrame(()=>{buildLayout();updatePositions();fit();render()})};
+function setControlsHidden(on){document.body.classList.toggle("controls-hidden",on);(on?$("restore-controls"):$("hide-controls")).focus({preventScroll:true})}
+$("hide-controls").onclick=()=>setControlsHidden(true);
+$("restore-controls").onclick=()=>setControlsHidden(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("controls-hidden")&&!$("source-dialog").open&&!$("quiz-dialog").open){e.preventDefault();setControlsHidden(false)}});
+$("wide-view").onclick=()=>{let on=document.body.classList.toggle("wide-stage");document.body.classList.remove("controls-hidden");$("wide-view").textContent=on?"通常画面":"大画面";$("wide-view").setAttribute("aria-pressed",String(on));requestAnimationFrame(()=>{buildLayout();updatePositions();fit();render()})};
 function updateColorMode(){colorMode=colorMode==="anatomy"?"study":"anatomy";$("color-mode").textContent=colorMode==="study"?"部位色":"解剖色";$("color-mode").setAttribute("aria-pressed",String(colorMode==="study"));for(const obj of meshes.values())AnatomyAppearance.colorGeometry(obj.geometry,obj.userData.part,colorMode);catalog();render()}
 $("color-mode").onclick=updateColorMode;
 function applyMaterials(){
