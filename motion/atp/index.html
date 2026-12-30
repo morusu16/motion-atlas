@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATPとエネルギー | Motion Atlas</title><link rel="stylesheet" href="../../shared/atlas.css"><link rel="stylesheet" href="atp.css?v=1.3"></head>
+<body class="atp"><script>if(location.search==="?preview")document.body.classList.add("preview")</script>
+<header class="lesson-header"><a href="../">‹ Motion Atlas</a><button id="quiz" class="primary">確認クイズ →</button></header>
+<main class="layout">
+<aside><small>生物基礎 / 代謝</small><h1>ATP</h1><p class="english">Adenosine triphosphate</p><p class="jp-name">アデノシン三リン酸</p>
+<h2>構造と働き</h2><div id="topics"></div>
+<details class="sources"><summary>参考資料・モデルについて</summary><p>水素（反応中の水を除く）、形式電荷、結合次数、Mg²⁺との結合は簡略化しています。座標は構造学習用の模式配置であり、実測した分子構造や反応軌道ではありません。</p><a href="https://pubchem.ncbi.nlm.nih.gov/compound/5957" target="_blank" rel="noopener">PubChem — ATP (CID 5957)</a><a href="https://openstax.org/books/biology-2e/pages/6-4-atp-adenosine-triphosphate" target="_blank" rel="noopener">OpenStax Biology 2e — ATP</a></details>
+</aside>
+<section class="workspace">
+<div class="modebar"><div class="modes" role="group" aria-label="観察モード"><button data-mode="structure" aria-pressed="true">分子構造</button><button data-mode="hydrolysis" aria-pressed="false">加水分解</button><button data-mode="synthesis" aria-pressed="false">再合成</button></div><span id="species">ATP · リン酸 3個</span></div>
+<div id="stage"><canvas aria-label="ATP分子の3Dモデル"></canvas><div id="labels"></div><div id="fallback" hidden>WebGLを利用できません。反応式・解説・クイズは利用できます。</div><div class="model-note">重原子の模式モデル</div></div>
+<div class="viewbar"><div class="atom-legend" aria-label="原子の色"><span style="--atom:#505b63">C 炭素</span><span style="--atom:#437bc0">N 窒素</span><span style="--atom:#d85c53">O 酸素</span><span style="--atom:#de9b2d">P リン</span><span id="hydrogen" hidden style="--atom:#e5e0d8">H 水素</span></div><div class="viewbuttons"><button id="zoom-out" aria-label="縮小">−</button><button id="reset" aria-label="視点をリセット">↺</button><button id="zoom-in" aria-label="拡大">＋</button><button id="labels-toggle" aria-pressed="false">全ラベル</button></div></div>
+<div id="reaction-panel" hidden><div class="reaction-main"><div class="equation" id="equation"></div><span class="energy" id="energy"></span></div><div class="timeline"><button id="play" class="primary">▶ 再生</button><input id="progress" type="range" min="0" max="100" value="0" aria-label="反応の進み具合"><output id="step" for="progress"></output></div><p id="reaction-detail" aria-live="polite"></p></div>
+<article id="info" aria-live="polite"><div><h2 id="topic-title">ATPの構造</h2><span id="topic-en">Adenosine triphosphate</span></div><p id="topic-description"></p></article>
+</section></main>
+<dialog id="quiz-dialog"><div class="quiz-header"><h2 id="quiz-heading">ATP 確認クイズ</h2><button id="quiz-close" aria-label="クイズを閉じる">×</button></div><p id="question-count"></p><h3 id="question-text"></h3><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="quiz-next" class="primary" hidden>次の問題 →</button></dialog>
+<script src="../../three.min.js"></script><script src="atp.js?v=1.3"></script><script src="../../shared/navigation.js"></script></body></html>
