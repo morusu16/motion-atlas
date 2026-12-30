@@ -1,0 +1,2 @@
+# ATLAS v1.1
+One repository, two libraries: motion/ and anatomy/. Keep cell.html compatible. Shared navigation in shared/. Scientific stylized 3D: clear color coding, organic geometry, readable labels, scientifically accurate relationships, disclose schematic scale. No paid runtime API. Future lessons: plant cell, ATP, DNA structure, DNA replication. Anatomy requires licensed models; exploded view and layers. Offline support planned, not implemented.

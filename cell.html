@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>動物細胞 | Motion Atlas</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="shared/atlas.css">
 <body>
 <script>if(location.search==="?preview")document.body.className="preview"</script>
-<header><a href="./">‹　Motion Atlas</a><button id="quiz">確認クイズ　→</button></header>
+<header><a href="motion/">‹　Motion Atlas</a><button id="quiz">確認クイズ　→</button></header>
 <main id="lesson">
 <aside><small>生物基礎　 /　 細胞</small><h1>動物細胞</h1><em>Animal cell</em><h3>細胞の構造</h3><div id="list"></div></aside>
 <section><div id="stage"><canvas></canvas><nav>
@@ -12,4 +12,4 @@
 <button id="spin">▷ 回転</button><button id="tags" class="active">ラベル</button></nav></div>
 <article aria-live="polite"><div><h2></h2><em></em></div><p></p><button id="next" hidden>次へ →</button></article></section></main>
 <script src="three.min.js"></script>
-<script src="cell.js"></script></body></html>
+<script src="cell.js"></script><script src="shared/navigation.js"></script></body></html>
