@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>転写と翻訳 | Motion Atlas</title>
+<link rel="stylesheet" href="../../shared/atlas.css">
+<link rel="stylesheet" href="expression.css?v=2.0">
+</head>
+<body class="expression">
+<script>if(new URLSearchParams(location.search).has("preview"))document.body.classList.add("preview");</script>
+<header class="topbar"><a class="brand" href="../">ATLAS <span>/</span> Motion Atlas</a><nav class="lesson-nav" aria-label="遺伝情報の流れ"><button data-lesson="transcription" aria-pressed="true">転写</button><span>→</span><button data-lesson="processing" aria-pressed="false">RNAの成熟</button><span>→</span><button data-lesson="translation" aria-pressed="false">翻訳</button></nav><button id="sources" class="outline">出典</button><button id="quiz" class="primary">確認クイズ</button></header>
+<main class="layout">
+<aside class="catalog">
+<div class="eyebrow">遺伝情報 / Gene expression</div>
+<h1 id="lesson-title">転写</h1><p id="lesson-en" class="english">Transcription</p>
+<p id="intro" class="intro"></p>
+<div class="segmented" role="group" aria-label="観察モード"><button id="process-mode" aria-pressed="true">反応過程</button><button id="structure-mode" aria-pressed="false">実測構造</button></div>
+<div id="process-sidebar"><h2>反応の段階</h2><div id="steps"></div></div>
+<div id="structure-sidebar" hidden><h2>構成要素</h2><div id="parts"></div><button id="show-all" class="outline full">すべて表示</button><h2>分子の分解</h2><label class="range-label"><span>組み立て ↔ 分解</span><output id="explode-output">0%</output></label><input type="range" id="explode" min="0" max="100" value="0" aria-label="分子の分解の程度"><button id="isolate" class="outline full" disabled>選択部分のみ表示</button></div>
+<div class="source-mini"><span id="source-summary"></span><button id="source-mini-button" class="link-button">出典と表示方法 ↗</button></div>
+</aside>
+<section class="studio">
+<div id="stage"><canvas tabindex="0" aria-label="遺伝情報の3Dモデル。ホイールでカーソルを中心に拡大、右ドラッグで移動。"></canvas><div id="labels" aria-hidden="true"></div><div id="loading" hidden role="status">実測座標を読み込んでいます…</div><div id="fallback" hidden>3D表示を利用できません。右側の反応解説と確認クイズは利用できます。</div></div>
+<div class="stage-top"><div class="stage-caption"><strong id="stage-title">RNAポリメラーゼ</strong><span id="stage-sub">学習用模式モデル</span></div><div class="angles"><button id="front">前面</button><button id="side">側面</button><button id="hide-ui" hidden>パネル非表示</button></div></div>
+<div class="bottom-hud"><div class="tools"><button id="zoom-out" aria-label="縮小">−</button><button id="reset" aria-label="視点を初期化">↺</button><button id="zoom-in" aria-label="拡大">＋</button><button id="pan" aria-pressed="false">移動</button><button id="labels-toggle" aria-pressed="true">ラベル</button><button id="representation" hidden aria-pressed="false">主鎖</button><button id="wide" aria-pressed="false">大画面</button></div><div class="hint">ドラッグ：回転　ホイール：任意位置を拡大<br>右ドラッグ／移動：上下左右へ</div></div>
+<div id="timeline" class="timeline"><div class="timeline-head"><strong id="timeline-title">転写開始</strong><output id="step-count">1 / 5</output></div><div class="timeline-row"><button id="prev" aria-label="前の段階">‹</button><button id="play" class="primary">▶ 再生</button><button id="next" aria-label="次の段階">›</button><input id="progress" type="range" min="0" max="400" value="0" aria-label="反応の進行"><output id="progress-output">0%</output></div><div id="speed-control"><label for="speed">速度</label><select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></div></div>
+<button id="restore-ui" class="outline" hidden>操作を表示</button>
+</section>
+<aside class="detail">
+<div id="detail-process">
+<div class="eyebrow" id="phase-label">反応の仕組み</div><h2 id="phase-title"></h2><p id="phase-en" class="english"></p><p id="phase-text" class="explain"></p>
+<section class="sequence"><h3 id="sequence-title">塩基配列（学習例）</h3><p id="sequence-note" class="small"></p><div id="sequence-body"></div></section>
+<section><h3>重要ポイント</h3><ul id="key-points"></ul></section>
+<div id="next-section"></div>
+</div>
+<div id="detail-structure" hidden><div class="eyebrow">EXPERIMENTAL STRUCTURE</div><h2 id="structure-title"></h2><p id="structure-en" class="english"></p><p id="structure-text" class="explain"></p><div class="structure-meta" id="structure-meta"></div><button id="focus-part" class="primary full" disabled>選択部分を拡大</button><a id="pdb-link" class="outline full" target="_blank" rel="noopener">RCSB PDBで原構造を見る ↗</a><section><h3>表示について</h3><p class="small">実測座標からサンプリングした重原子の近似外形、またはCα・C4′の代表点を表示。原子半径・分離量は学習用です。分離は実際の反応経路を表しません。</p></section></div>
+<div id="legend" class="legend"></div>
+</aside>
+</main>
+<dialog id="source-dialog"><div class="dialog-head"><h2>出典・モデルの意味</h2><button data-close="source-dialog" aria-label="閉じる">×</button></div>
+<p>反応アニメーションは高校生物向けの独自の模式模型。大きさ・配列の長さ・時間・形は縮約しています。塩基の向き、相補性、コドン、ポリペプチドの順序を学ぶことが目的です。真核細胞の核内転写と成熟、細胞質での翻訳を扱います。</p>
+<p><strong>RNAポリメラーゼII：1Y1W</strong> — 出芽酵母の伸長複合体（X線解析、4.00 Å）。12種のタンパク質サブユニット、鋳型DNA、非鋳型DNA、生成RNA。Kettenberger, Armache &amp; Cramer (2004). <a href="https://www.rcsb.org/structure/1Y1W" target="_blank" rel="noopener">RCSB PDB</a> · <a href="https://doi.org/10.1016/j.molcel.2004.11.040" target="_blank" rel="noopener">原著</a> · <a href="https://files.rcsb.org/download/1Y1W.cif.gz" target="_blank" rel="noopener">元座標</a></p>
+<p><strong>リボソーム：4V6F</strong> — 細菌の70Sリボソームの伸長複合体（X線解析、3.10 Å）、生物学的集合体1。mRNA・3本のtRNAを含む。真核生物の80Sリボソームではないため、共通の仕組みの比較資料として観察する。 <a href="https://www.rcsb.org/structure/4V6F" target="_blank" rel="noopener">RCSB PDB</a> · <a href="https://files.rcsb.org/download/4V6F-assembly1.cif.gz" target="_blank" rel="noopener">元座標</a></p>
+<p>座標から水・単独イオン・占有率0の原子等を除き、空間サンプリングおよび0.1 Å単位で量子化。表示用の軽量データを同梱。実測構造は静止した実験構造であり、模式反応と同一の配列ではありません。PDBの座標データはCC0。</p>
+<p>参考資料：<a href="https://openstax.org/books/biology-2e/pages/15-3-eukaryotic-transcription" target="_blank" rel="noopener">OpenStax Biology 2e 15.3 転写</a> · <a href="https://openstax.org/books/biology-2e/pages/15-4-rna-processing-in-eukaryotes" target="_blank" rel="noopener">15.4 RNA成熟</a> · <a href="https://openstax.org/books/biology-2e/pages/15-5-ribosomes-and-protein-synthesis" target="_blank" rel="noopener">15.5 翻訳</a></p>
+</dialog>
+<dialog id="quiz-dialog"><div class="dialog-head"><h2>確認クイズ</h2><button data-close="quiz-dialog" aria-label="閉じる">×</button></div><p id="question-count" class="eyebrow"></p><h3 id="question-text"></h3><div id="answers"></div><p id="feedback" aria-live="polite"></p><button id="quiz-next" class="primary" hidden>次へ →</button></dialog>
+<script src="../../three.min.js"></script><script src="lesson-data.js?v=2.0"></script><script src="models.js?v=2.0"></script><script src="expression.js?v=2.0"></script><script src="../../shared/navigation.js"></script>
+</body></html>
