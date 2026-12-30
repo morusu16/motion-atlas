@@ -1,2 +1,4 @@
-# ATLAS v1.2
+# ATLAS v1.2.1
 One repository, two libraries: motion/ and anatomy/. Keep cell.html compatible. Shared navigation in shared/. Scientific stylized 3D: clear color coding, organic geometry, readable labels, scientifically accurate relationships, disclose schematic scale. No paid runtime API. Plant cell: motion/plant-cell/ includes 11 selectable structures, labeled cutaway, rotation, zoom, quiz, and explicit schematic-scale notice. Future lessons: ATP, DNA structure, DNA replication. Anatomy requires licensed models; exploded view and layers. Offline support planned, not implemented.
+
+Quality bar: preserve a consistent warm-light learning viewport; prefer anatomically meaningful curved cutaway surfaces, layered membranes, and recognizable organelle substructure over primitive blocks. Labels must not obscure the default specimen; reveal the selected label and offer an all-label toggle. Visually review geometry and test interactions before release, then verify the public page when deployment completes.
