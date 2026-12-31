@@ -36,3 +36,5 @@ header nav button[aria-pressed=true]:hover{background:#19544c;color:white}.catal
 #exp-table{overflow:auto}#exp-table td,#exp-table th{white-space:nowrap;word-break:normal}.units{font-size:10px}.catalog h1{font-size:clamp(23px,2.2vw,32px)}
 
 .endo-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.endo-metrics small{overflow-wrap:anywhere}.detail #chart{aspect-ratio:300/220;height:auto}.range-head span{min-width:0}.range-head output{flex-shrink:0}#exp-table{overflow:auto}#exp-table table{font-size:.78rem}#glucose-link{display:block;margin-top:.8rem;font-weight:700}#glucose-link[hidden]{display:none}.catalog #steps .step{padding-block:10px}.chart-key{flex-wrap:wrap}.chart-key>span{white-space:normal}
+
+.endo-metrics div{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;padding:9px 7px}.endo-metrics div small{display:block;white-space:normal;overflow-wrap:normal;word-break:normal;line-height:1.3}.endo-metrics strong{font-size:clamp(18px,1.7vw,24px)}.endo-metrics div:nth-child(1) strong{color:#459483}.endo-metrics div:nth-child(2) strong{color:#9671b2}.endo-metrics div:nth-child(3) strong{color:#ae852f}
